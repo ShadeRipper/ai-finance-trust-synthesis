@@ -1,0 +1,6 @@
+# OS junk
+.DS_Store
+Thumbs.db
+
+# In case paywalled PDFs are ever downloaded locally
+corpus/sources/*.pdf

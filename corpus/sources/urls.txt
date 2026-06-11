@@ -1,0 +1,62 @@
+# All 50 approved sources — ready for NotebookLM import
+# Total: 20 seed + 30 approved additions = 50
+
+# === ARM A — Trust, literacy & decoupling (13 sources) ===
+https://www.mdpi.com/1911-8074/19/2/97
+https://doi.org/10.3390/ijfs14060137
+https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12561693/
+https://www.sciencedirect.com/science/article/pii/S2214845026000608
+https://www.investsuite.com/insights/blogs/don-t-trust-your-gut-ai-and-behavioral-finance-applications-in-investment-decision-making
+https://papers.ssrn.com/sol3/Delivery.cfm/4952791.pdf?abstractid=4952791&mirid=1
+https://pmc.ncbi.nlm.nih.gov/articles/PMC11505338/
+https://www.sciencedirect.com/science/article/pii/S0747563224002206
+https://www.tandfonline.com/doi/full/10.1080/0144929X.2025.2535732
+https://www.financialplanningassociation.org/learning/publications/journal/MAY24-llms-cant-be-trusted-financial-advice-OPEN
+https://www.timdesilva.me/files/papers/llm_advice.pdf
+https://link.springer.com/article/10.1007/s00146-025-02422-7
+https://www.researchgate.net/publication/388904444_Using_Large_Language_Models_for_Financial_Advice
+
+# === ARM B — Robo-advisors (11 sources) ===
+https://www.frontiersin.org/journals/artificial-intelligence/articles/10.3389/frai.2025.1623534/full
+https://www.tandfonline.com/doi/full/10.1080/23322039.2025.2571403
+https://onlinelibrary.wiley.com/doi/10.1111/ijcs.70131
+https://www.sciencedirect.com/science/article/pii/S2214635026000201
+https://www.sciencedirect.com/science/article/pii/S3050700626000022
+https://www.financialplanningassociation.org/learning/publications/journal/AUG24-customer-trust-and-satisfaction-robo-adviser-technology-OPEN
+https://articlegateway.com/index.php/JABE/article/view/7607
+https://www.frontiersin.org/journals/behavioral-economics/articles/10.3389/frbhe.2024.1489159/full
+https://www.sciencedirect.com/science/article/abs/pii/S1544612324001491
+https://www.sciencedirect.com/science/article/abs/pii/S1544612322002835
+https://arxiv.org/pdf/2509.09922
+https://misq.umn.edu/misq/article/48/4/1575/2300/An-Integrative-Perspective-on-Algorithm-Aversion
+
+# === ARM C — Literacy baseline & inclusion (10 sources) ===
+https://www.cbsnews.com/news/financial-literacy-10-year-low/
+https://www.cgap.org/blog/ais-promise-new-era-for-financial-inclusion
+https://www.weforum.org/stories/2025/12/this-is-what-the-new-frontier-of-ai-powered-financial-inclusion-looks-like/
+https://link.springer.com/article/10.1007/s44163-026-01451-5
+https://www.oecd.org/content/dam/oecd/en/publications/reports/2023/12/oecd-infe-2023-international-survey-of-adult-financial-literacy_8ce94e2c/56003a32-en.pdf
+https://gflec.org/wp-content/uploads/2024/06/GFLEC-WP2024-3.pdf
+https://www.oecd.org/content/dam/oecd/en/publications/reports/2024/06/pisa-2022-results-volume-iv_125a58b3/5a849c2a-en.pdf
+https://link.springer.com/article/10.1007/s44163-025-00668-0
+https://www.sciencedirect.com/science/article/abs/pii/S0160791X2500288X
+https://www.futurity-econlaw.com/index.php/FEL/article/view/322
+
+# === ARM D — Institutional trust & governance (8 sources) ===
+https://www.kyriba.com/blog/us-cfos-share-insights-on-ai-adoption-in-finance/
+https://www.informatica.com/blogs/cdo-insights-2026-ai-adoption-accelerates-but-trust-and-governance-lag-behind.html
+https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/tech-forward/state-of-ai-trust-in-2026-shifting-to-the-agentic-era
+https://www.eba.europa.eu/sites/default/files/2025-11/d8b999ce-a1d9-4964-9606-971bbc2aaf89/AI%20Act%20implications%20for%20the%20EU%20banking%20sector.pdf
+https://www.mdpi.com/2624-800X/6/2/43
+https://www.researchgate.net/publication/400280888_Explainable_AI_as_a_Tool_for_Regulatory_Compliance_in_Financial_Institutions
+https://www.mdpi.com/2624-800X/6/1/7
+https://alicelabs.ai/en/insights/eu-ai-act-for-financial-services
+
+# === ARM E — Cognitive offloading & de-skilling (8 sources) ===
+https://www.mdpi.com/2075-4698/15/1/6
+https://pmc.ncbi.nlm.nih.gov/articles/PMC12723506/
+https://arxiv.org/abs/2601.20245
+https://www.sciencedirect.com/science/article/pii/S2949882124000598
+https://arxiv.org/pdf/2509.08010
+https://cosm.aei.org/wp-content/uploads/2025/06/De-Skilling-the-Knowledge-Economy-1.pdf
+https://www.anthropic.com/research/AI-assistance-coding-skills

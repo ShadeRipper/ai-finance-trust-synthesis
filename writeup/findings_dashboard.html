@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trust Without Competence — Visual Findings</title>
+<style>
+:root{
+  --bg:#faf9f5; --surface:#ffffff; --surface2:#f1efe8; --text:#2c2c2a; --muted:#5f5e5a; --hint:#888780;
+  --border:rgba(0,0,0,0.12); --teal-1:#9FE1CB; --teal-2:#0F6E56; --teal-bg:#E1F5EE;
+  --amber-bg:#FAEEDA; --amber-tx:#854F0B; --red-bg:#FCEBEB; --red-tx:#A32D2D;
+  --green-bg:#EAF3DE; --green-tx:#3B6D11; --purple-bg:#EEEDFE; --purple-tx:#3C3489;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#1a1a18; --surface:#242422; --surface2:#2e2e2b; --text:#ece9e2; --muted:#b4b2a9; --hint:#888780;
+    --border:rgba(255,255,255,0.14); --teal-1:#1D9E75; --teal-2:#5DCAA5; --teal-bg:#085041;
+    --amber-bg:#633806; --amber-tx:#FAC775; --red-bg:#501313; --red-tx:#F09595;
+    --green-bg:#27500A; --green-tx:#C0DD97; --purple-bg:#26215C; --purple-tx:#CECBF6;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;padding:48px 24px}
+.wrap{max-width:1060px;margin:0 auto}
+h1{font-size:26px;font-weight:600;letter-spacing:-0.01em}
+h2{font-size:19px;font-weight:600;margin:0 0 4px}
+h3{font-size:15px;font-weight:600;margin:0 0 8px}
+.sub{color:var(--muted);font-size:14px;margin-top:6px}
+.section{margin-top:56px}
+.kicker{font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:var(--hint);margin-bottom:8px}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:20px}
+.metric{background:var(--surface2);border-radius:10px;padding:16px}
+.metric .l{font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.metric .v{font-size:23px;font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:20px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 20px}
+.badge{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 10px;border-radius:6px;margin-right:6px}
+.b-yes{background:var(--green-bg);color:var(--green-tx)} .b-part{background:var(--amber-bg);color:var(--amber-tx)}
+.b-high{background:var(--teal-bg);color:var(--teal-2)} .b-med{background:var(--purple-bg);color:var(--purple-tx)}
+.b-low{background:var(--red-bg);color:var(--red-tx)} .b-cut{background:var(--amber-bg);color:var(--amber-tx);font-weight:500}
+.card p{font-size:13.5px;color:var(--muted);margin-top:10px}
+.card .src{font-size:12px;color:var(--hint);margin-top:8px}
+.ledger{margin-top:20px;display:flex;flex-direction:column;gap:8px}
+.lrow{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:baseline;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 16px}
+.lrow .n{font-size:20px;font-weight:600;color:var(--red-tx);text-align:right}
+.lrow .d{font-size:13.5px;color:var(--muted)}
+.lrow .d b{color:var(--text);font-weight:600}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.qcell{border-radius:12px;padding:18px 20px;min-height:120px}
+.qcell h3{font-size:13.5px}
+.qcell p{font-size:12.5px;margin-top:6px}
+.q-risk{background:var(--red-bg)} .q-risk h3,.q-risk p{color:var(--red-tx)}
+.q-cal{background:var(--teal-bg)} .q-cal h3,.q-cal p{color:var(--teal-2)}
+.q-abs{background:var(--surface2)} .q-abs h3,.q-abs p{color:var(--muted)}
+.q-robo{background:var(--purple-bg)} .q-robo h3,.q-robo p{color:var(--purple-tx)}
+.axis{font-size:11.5px;color:var(--hint);text-transform:uppercase;letter-spacing:0.06em}
+.hypo{background:var(--amber-bg);color:var(--amber-tx);border-radius:10px;padding:12px 18px;font-size:13.5px;font-weight:500;margin-top:16px}
+.legend{display:flex;gap:18px;font-size:12.5px;color:var(--muted);margin:14px 0 10px;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:6px}
+.sw{width:11px;height:11px;border-radius:3px;display:inline-block;border:1px solid var(--border)}
+#matrix,#fgrid{font-size:12.5px;margin-top:6px}
+.mh{cursor:pointer;text-align:center;padding:5px 2px;border-radius:6px;user-select:none}
+.mh:hover{background:var(--surface2)}
+.mh .id{font-weight:600} .mh .ct{font-size:11px;color:var(--hint)}
+.cell{height:28px;border-radius:5px;border:1px solid var(--border)}
+.dlab{color:var(--muted);padding-right:8px;font-size:13px}
+#mline{margin-top:14px;background:var(--surface2);border-radius:10px;padding:12px 16px;font-size:13.5px;color:var(--muted)}
+.fcell{height:28px;display:flex;align-items:center;justify-content:center;border-radius:5px;background:var(--surface2);font-size:14px;font-weight:600}
+.p{color:var(--green-tx)} .f{color:var(--red-tx)} .g{color:var(--amber-tx)} .d{color:var(--hint)}
+.verd{font-size:11px;font-weight:600;padding:3px 8px;border-radius:6px;text-align:center;display:inline-block}
+.v-dead{background:var(--red-bg);color:var(--red-tx)} .v-live{background:var(--green-bg);color:var(--green-tx)}
+.khead{text-align:center;color:var(--hint);font-size:10.5px;padding:2px;line-height:1.3}
+footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--border);font-size:12.5px;color:var(--hint)}
+@media (max-width:700px){.quad{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">AI Labs · research synthesis + design phase · June 2026</div>
+  <h1>Trust without competence — visual findings</h1>
+  <p class="sub">An AI-assisted synthesis of 45 sources on trust–competence decoupling in AI financial advice, and the design search built on top of it. Part 1 shows what the research found and where it broke. Part 2 shows the design phase — clearly labeled: those are hypotheses, not findings.</p>
+</header>
+
+<div class="cards">
+  <div class="metric"><div class="l">Sources indexed</div><div class="v">45 / 50</div></div>
+  <div class="metric"><div class="l">Quotes verified verbatim</div><div class="v">8 / 8</div></div>
+  <div class="metric"><div class="l">Themes survived</div><div class="v">4 (1 High)</div></div>
+  <div class="metric"><div class="l">Domains mined</div><div class="v">12</div></div>
+  <div class="metric"><div class="l">Patterns survived filter</div><div class="v">2 / 8</div></div>
+</div>
+
+<section class="section">
+  <div class="kicker">Part 1 — research synthesis</div>
+  <h2>Four themes, verified — none unqualified</h2>
+  <p class="note">Each theme was verified against quoted source text and adversarially reviewed. Confidence reflects evidence grade, not enthusiasm.</p>
+  <div class="grid2">
+    <div class="card">
+      <span class="badge b-part">Partial</span><span class="badge b-med">Medium</span>
+      <h3 style="margin-top:10px">1 · Trust drives adoption more than literacy</h3>
+      <p>Holds for chat-style AI advice — and inverts for robo-advisors, whose users skew <em>more</em> literate. The claim is defensible only when the product surface is named.</p>
+      <div class="src">Hanson &amp; Ott 2026 · Klingbeil 2024 (general-AI ⚠) · Eichler &amp; Schwab 2024</div>
+    </div>
+    <div class="card">
+      <span class="badge b-part">Partial</span><span class="badge b-low">Low</span>
+      <h3 style="margin-top:10px">2 · AI reliance and de-skilling</h3>
+      <p>What survives: passive delegation doesn't build competence ("non-learning"). The stronger "erosion" claim rests on general-AI studies — flagged as inference for finance throughout.</p>
+      <div class="src">Gerlich 2025 ⚠ · Shen &amp; Tamkin 2026 ⚠ · Spatola 2024 ⚠ · Eichler &amp; Schwab 2024</div>
+    </div>
+    <div class="card">
+      <span class="badge b-part">Partial</span><span class="badge b-low">Low–Medium</span>
+      <h3 style="margin-top:10px">3 · Overconfidence × AI willingness → harm</h3>
+      <p>The harm is the interaction, not a main effect: AI willingness went with <em>lower</em> fraud loss on average; elevated loss appeared only in the overconfident subgroup. Cross-sectional — association, not causation.</p>
+      <div class="src">Chawla et al. 2026 (N=3,689 of 25,539, nationally representative)</div>
+    </div>
+    <div class="card">
+      <span class="badge b-yes">Verified</span><span class="badge b-high">High</span>
+      <h3 style="margin-top:10px">4 · Literacy calibrates the shape of trust</h3>
+      <p>The strongest finding: literacy doesn't change how much people trust AI — it changes whether trust <em>moves</em>. Higher-literacy users punish errors and recover with explanations; low-literacy users trust flat.</p>
+      <div class="src">Han &amp; Ko 2025 · Stradi &amp; Verdickt 2025 (N=3,000) · Romeo &amp; Conti 2025 (PRISMA)</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Who is where — the population quadrant</h2>
+  <p class="note">The themes do not describe one population. Splitting by product surface and literacy is what made the thesis defensible.</p>
+  <div class="quad">
+    <div style="grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="axis" style="text-align:center">Chat-style AI advice</div>
+      <div class="axis" style="text-align:center">Robo-advisors</div>
+    </div>
+    <div class="qcell q-risk">
+      <h3>Low literacy · chat advice — the risk quadrant</h3>
+      <p>Trust-led adoption (T1), non-learning under passive delegation (T2), and the fraud-loss carrier: the overconfident, AI-willing subgroup (T3). This is the design target.</p>
+    </div>
+    <div class="qcell q-abs">
+      <h3>Low literacy · robo-advisors — largely absent</h3>
+      <p>The adoption paradox: the population these tools were pitched for isn't the one using them (Nourallah et al. 2026).</p>
+    </div>
+    <div class="qcell q-cal">
+      <h3>High literacy · chat advice — the calibrated</h3>
+      <p>Appreciation at baseline, sharp trust decline after errors, strong recovery with explanations (T4). The users transparency features actually serve.</p>
+    </div>
+    <div class="qcell q-robo">
+      <h3>High literacy · robo-advisors — the actual adopters</h3>
+      <p>Robo-advisor users skew more financially literate than average investors — the field's own literature calls it a paradox.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>The failure ledger</h2>
+  <p class="note">A clean process is usually a process nobody looked at hard. Every failure logged live in capture_log.md.</p>
+  <div class="ledger">
+    <div class="lrow"><div class="n">12</div><div class="d"><b>Paywalled URLs failed bulk import</b> (ScienceDirect, T&amp;F, SSRN, MIS Quarterly) → 10 recovered via manual PDF upload</div></div>
+    <div class="lrow"><div class="n">4</div><div class="d"><b>DOI redirects indexed error pages</b> as if they were papers → caught only by reading indexed character counts; replaced</div></div>
+    <div class="lrow"><div class="n">3</div><div class="d"><b>PMC pages returned reCAPTCHA walls</b> and indexed "successfully" → swapped to open-access MDPI / arXiv versions</div></div>
+    <div class="lrow"><div class="n">2</div><div class="d"><b>ResearchGate sources access-blocked</b> → dropped; arm coverage held by remaining sources</div></div>
+    <div class="lrow"><div class="n">2</div><div class="d"><b>No free copy locatable</b> (B10, C9) → absent from corpus, absence judged acceptable and logged</div></div>
+    <div class="lrow"><div class="n">1</div><div class="d"><b>Affiliation rendered as an author</b> — NotebookLM cited "Alinia AI et al." for a paper by Lujain Ibrahim et al.; the affiliation was institution #9 in the author list → caught by post-run fulltext audit</div></div>
+    <div class="lrow"><div class="n">1</div><div class="d"><b>AEI PDF returned 404</b> → dropped; mechanism covered by Gerlich and Shen &amp; Tamkin</div></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="kicker">Part 2 — design phase (design_Vlab) · hypotheses, not findings</div>
+  <h2>Why confident operators accept verification — 12 domains, 8 mechanisms</h2>
+  <p class="note">Twelve blind parallel miners extracted real, named practices where confident experts submit to imposed checking. Cell depth = how strongly the mechanism appears (coded from the extractions — coding is editorial judgment). Click a column header to read what the cross-domain pattern means.</p>
+  <div class="legend">
+    <span><span class="sw" style="background:var(--surface2)"></span>absent</span>
+    <span><span class="sw" style="background:var(--teal-1)"></span>present</span>
+    <span><span class="sw" style="background:var(--teal-2)"></span>strong / explicit</span>
+  </div>
+  <div id="matrix"></div>
+  <div id="mline">Click a mechanism column (M1–M8) to see what the pattern across domains means.</div>
+
+  <div class="cards">
+    <div class="metric"><div class="l">Validity-precondition (M1)</div><div class="v">12 / 12</div></div>
+    <div class="metric"><div class="l">Independence (M8)</div><div class="v">5 / 12</div></div>
+    <div class="metric"><div class="l">M8 + M4 co-occurrence</div><div class="v">0 domains</div></div>
+  </div>
+  <p class="note">That last number is the open question: independence (commit-before-reveal) and status-framing never co-occur in any mined domain. The proposed pattern combines them — either the innovation, or the warning.</p>
+</section>
+
+<section class="section">
+  <h2>The kill filter — where eight calibration patterns lived or died</h2>
+  <p class="note">Evidence-derived criteria; every one traceable to a study or documented reasoning. Dead patterns never reach the right side — K1–K4 are gatekeepers, K5–K7 are refiners.</p>
+  <div class="legend">
+    <span><span class="p" style="font-weight:700">✓</span> pass</span>
+    <span><span class="f" style="font-weight:700">✕</span> fail</span>
+    <span><span class="g" style="font-weight:700">⚑</span> flag (redesign or argue past)</span>
+    <span><span class="d">·</span> not reached</span>
+  </div>
+  <div id="fgrid"></div>
+  <div class="hypo">Everything in Part 2 terminates in "must be user-tested." The two survivors carry falsifiable predictions about the overconfident subgroup specifically — aggregate satisfaction deliberately doesn't count, because it is the instrument that selects against protection (Buçinca et al. 2021).</div>
+</section>
+
+<footer>
+  Provenance: research layer from <span style="font-family:monospace">ai-research-synthesis/</span> (verified_themes.md, capture_log.md, raw_clusters/ · run 2026-06-09, audited 2026-06-10) · design layer from <span style="font-family:monospace">design_Vlab/</span> (01_kill_filter.md, 02_domain_mining.md) · Stack: NotebookLM (RAG) via notebooklm-py + Claude Code · Synthesis: model clustered, human verified, weighted, and interpreted · Not a systematic review; not peer-reviewed.
+</footer>
+
+</div>
+<script>
+const MECHS=[
+{id:"M1",n:"validity precondition",line:"Universal (12/12). Every domain makes the check the thing that makes the action count — skip it and nothing happens. This is what satisfies non-optionality (K3) by construction: you cannot opt out of a check that IS the action."},
+{id:"M2",n:"symmetry",line:"Near-universal dignity layer (12/12). Everyone is checked identically, so being checked carries zero information about you. Strong on dignity (K5), useless alone on verification (K4)."},
+{id:"M3",n:"external reference",line:"The check aims at an object or outside number — a seal, a market price, a second computer — never at the person. This is the core of K4: verification means matching against something."},
+{id:"M4",n:"status / identity",line:"Scarcer than expected (6/12), concentrated in deep professional cultures: aviation and surgery made checking itself the badge of the expert. Powerful dignity coating — but it took those fields generations to build."},
+{id:"M5",n:"stake",line:"Stake never works alone (7/12). The notary perjury case proves it: liability without an actual check fails K4 — the exact trap the attestation-checkbox pattern died on."},
+{id:"M6",n:"self-binding (Ulysses)",line:"The agency cluster (7/12): the confident party authors the rule, the system enforces it later. Gambling adds the key refinement — instant to tighten, slow to relax. Resolves the mandatory-vs-dignity tension."},
+{id:"M7",n:"blame externalization",line:"The machine takes the blame (8/12) — a red CI check or a hard block accuses nobody. Strong dignity, weak non-optionality on its own: --no-verify and admin-merge show the confident bypass it."},
+{id:"M8",n:"independence",line:"The rarest and most load-bearing (5/12): commit your own answer before seeing the reference. Pharmacy names it (no peeking), poker enforces it (bet before reveal). The only structural defense against verification theater (K6)."}];
+const DOMS=[
+{n:"Professional finance",cut:false,v:[2,2,2,0,2,1,2,2],t:["maker-checker: unsigned settles nothing","applies to 100% of tickets","IPV re-prices vs market data","","verified P&L is what pays","PM signed the mandate","SEC 15c3-5 hard block","product control re-derives independently"]},
+{n:"Pharmacy & anesthesia",cut:false,v:[2,1,1,1,0,1,2,2],t:["high-alert drug class triggers it","stop-before-you-block binds all","order and label artifact","arm-the-tool mastery framing","","operator arms own equipment","the drug class takes the blame","IDC: second check without peeking"]},
+{n:"Poker & games",cut:false,v:[2,2,2,1,2,2,0,2],t:["showdown releases the pot","floor ruling binds the table","solver as external oracle","checking as competitive weapon","stakes price your confidence","solver review is self-imposed","","bet committed before reveal"]},
+{n:"Climbing & diving",cut:false,v:[2,2,2,1,1,0,0,2],t:["BWRAF defines the dive","buddy checks buddy","second computer or table","best climbers died of this","total skin in the game","","","independent recompute must agree"]},
+{n:"Aviation",cut:false,v:[2,2,1,2,0,1,1,0],t:["go-around gate licenses landing","CRM binds the captain too","parameter readout off instruments","checklist = professional identity","","gate binds the future self","checklist is the authority",""]},
+{n:"Surgery",cut:false,v:[2,2,1,2,0,2,2,0],t:["time-out precedes incision","chief and resident alike","consent and marked site","rite of the profession","","stop-the-line pre-authorized","verifies the room, not the surgeon",""]},
+{n:"Nuclear & military",cut:false,v:[2,2,2,0,0,0,2,1],t:["sealed authenticator IS the authority","two-person concept, reciprocal","sealed code artifact","","","","constraint lives in the steel","comparison vs unseen sealed code"]},
+{n:"Code review & CI",cut:false,v:[2,2,2,1,0,1,2,0],t:["branch protection gates merge","role-blind, CTO included","objective test battery","how engineers here ship","","author keeps agency to fix","the pipeline found it",""]},
+{n:"Sports officiating",cut:false,v:[2,1,2,0,2,2,1,0],t:["umpire's call threshold","same procedure for both sides","ball-tracking artifact","","wrong challenge costs a timeout","coach initiates the review","technology's margin, not yours",""]},
+{n:"Gambling harm reduction",cut:false,v:[2,1,0,0,1,2,0,0],t:["gate fused with account signup","same gate for every player","","","self-exclusion has legal weight","your past self's rule, enforced","",""]},
+{n:"Notarization & law",cut:false,v:[2,2,1,0,2,0,1,0],t:["unsealed = void","judges get notarized too","identity document artifact","","perjury stake — fails K4 alone","","neutral universal procedure",""]},
+{n:"Skydiving",cut:true,v:[2,2,2,0,1,0,0,0],t:["no seal, no jump","pin-check reciprocity","dated packing seal","","dirt-dive skin in the game","","",""]}];
+const m=document.getElementById("matrix");
+const css=getComputedStyle(document.documentElement);
+function paint(){
+const t1=css.getPropertyValue("--teal-1").trim(),t2=css.getPropertyValue("--teal-2").trim();
+let h='<div style="display:grid;grid-template-columns:170px repeat(8,1fr);gap:3px;align-items:center;">';
+h+='<div></div>';
+MECHS.forEach((mc,i)=>{const c=DOMS.filter(d=>d.v[i]>0).length;h+='<div class="mh" data-i="'+i+'" title="'+mc.n+'"><span class="id">'+mc.id+'</span><br><span class="ct">'+c+'/12</span></div>';});
+DOMS.forEach(d=>{
+h+='<div class="dlab">'+d.n+(d.cut?' <span class="badge b-cut">cut</span>':'')+'</div>';
+d.v.forEach((v,i)=>{const bg=v===0?"var(--surface2)":(v===1?t1:t2);const ti=(v>0&&d.t[i]?d.n+" — "+MECHS[i].n+": "+d.t[i]:d.n+" — "+MECHS[i].n+": absent");h+='<div class="cell ci'+i+'" title="'+ti.replace(/"/g,"&quot;")+'" style="background:'+bg+'"></div>';});
+});
+h+='</div>';m.innerHTML=h;
+let sel=-1;const line=document.getElementById("mline");
+document.querySelectorAll(".mh").forEach(el=>{el.addEventListener("click",()=>{const i=+el.dataset.i;sel=sel===i?-1:i;
+document.querySelectorAll(".cell").forEach(c=>c.style.opacity=(sel<0||c.classList.contains("ci"+sel))?"1":"0.22");
+document.querySelectorAll(".mh").forEach(hd=>hd.style.background=+hd.dataset.i===sel?"var(--surface2)":"transparent");
+line.textContent=sel<0?"Click a mechanism column (M1–M8) to see what the pattern across domains means.":MECHS[sel].id+" — "+MECHS[sel].n+". "+MECHS[sel].line;});});
+}
+paint();
+if(window.matchMedia)window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",paint);
+const PATS=[
+{n:"T1 disclaimer banner",c:["f","d","f","d","d","f","d"],v:"dead @K1",ok:false},
+{n:"T2 XAI reasoning panel",c:["d","f","f","d","d","d","d"],v:"dead @K2",ok:false},
+{n:"T3 opt-in safe mode",c:["p","p","f","d","d","d","d"],v:"dead @K3",ok:false},
+{n:"T4 diligence mascot",c:["d","d","d","f","d","f","d"],v:"dead @K6",ok:false},
+{n:"T5 attestation checkbox",c:["p","p","p","f","d","f","d"],v:"dead @K4",ok:false},
+{n:"T6 cooling-off delay",c:["p","p","p","f","d","d","d"],v:"dead @K4",ok:false},
+{n:"T7 prediction-before-reveal",c:["p","p","p","p","g","p","p"],v:"survives",ok:true},
+{n:"T8 identity-framed pro check",c:["p","p","p","p","g","g","p"],v:"survives",ok:true}];
+const SYM={p:"✓",f:"✕",g:"⚑",d:"·"};
+const KN=["K1 structural","K2 no-explain","K3 non-optional","K4 verifies","K5 dignity","K6 anti-theater","K7 prediction"];
+const fg=document.getElementById("fgrid");
+let g='<div style="display:grid;grid-template-columns:200px repeat(7,1fr) 96px;gap:3px;align-items:center;">';
+g+='<div></div>';KN.forEach(k=>{g+='<div class="khead">'+k+'</div>';});g+='<div></div>';
+PATS.forEach(p=>{
+g+='<div class="dlab">'+p.n+'</div>';
+p.c.forEach(s=>{g+='<div class="fcell"><span class="'+s+'">'+SYM[s]+'</span></div>';});
+g+='<div style="text-align:center"><span class="verd '+(p.ok?'v-live':'v-dead')+'">'+p.v+'</span></div>';});
+g+='</div>';fg.innerHTML=g;
+</script>
+</body>
+</html>
